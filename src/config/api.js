@@ -7,7 +7,8 @@ export const setApiAccessToken = (token) => {
 };
 
 const api = axios.create({
-  baseURL: "http://localhost:3000/api/",
+//   baseURL: "http://localhost:3000/api/",
+  baseURL: "https://vocabfy-server.onrender.com/api/",
   withCredentials: true,
 });
 
