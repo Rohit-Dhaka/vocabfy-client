@@ -1,2 +1,93 @@
 @import "tailwindcss";
-@config "../tailwind.config.js"
+
+@config "../tailwind.config.js";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Outfit", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Poppins", sans-serif;
+  }
+}
+
+@layer components {
+  /* Main / Hero Heading */
+  .heading {
+    @apply text-5xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl;
+  }
+
+  /* Section Heading */
+  .section-heading {
+    @apply text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl;
+  }
+
+  .container-heading {
+  @apply font-heading text-2xl font-semibold leading-tight tracking-tight sm:text-3xl lg:text-4xl;
+}
+  /* Card Heading */
+  .card-heading {
+    @apply text-lg font-semibold leading-snug;
+  }
+
+  /* Caption */
+  .caption {
+    @apply text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400;
+  }
+
+  /* Body Text */
+  .body-text {
+    @apply text-[18px] leading-7 text-gray-600 dark:text-gray-400;
+  }
+
+  /* Small Text */
+  .small-text {
+    @apply text-sm leading-5 text-gray-500 dark:text-gray-400;
+  }
+
+  /* Section */
+  .section {
+    @apply w-full px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24;
+  }
+
+  /* Container */
+  .container {
+    @apply mx-auto w-full max-w-7xl;
+  }
+
+  /* Card */
+  .card {
+    @apply rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900;
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200;
+  }
+
+  /* Secondary Button */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-black transition-all hover:bg-gray-100 dark:border-gray-800 dark:bg-gray-900 dark:text-white dark:hover:bg-gray-800;
+  }
+
+  /* Input */
+  .input {
+    @apply h-11 w-full rounded-lg border border-gray-200 bg-gray-100 px-4 text-sm text-black outline-none placeholder:text-gray-400 focus:border-gray-400 focus:bg-white dark:border-gray-800 dark:bg-gray-900 dark:text-white dark:focus:border-gray-600 dark:focus:bg-black;
+  }
+}

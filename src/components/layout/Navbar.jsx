@@ -1,37 +1,33 @@
 import { useState } from "react";
-import {
-  Menu,
-  X,
-  BookOpen,
-  Moon,
-  Sun,
-  ArrowUpRight,
-} from "lucide-react";
-
+import {Menu,X,BookOpen,Moon,Sun,ArrowUpRight} from "lucide-react";
 import Button from "../common/Button";
+import { Link, NavLink } from "react-router-dom";
+import { useApp } from "../../context/AppProvider";
 
 const Navbar = ({ darkMode, setDarkMode }) => {
   const [open, setOpen] = useState(false);
-
-  // =========================
-  // NAVIGATION LINKS
-  // =========================
+  const {user,authLoading }  = useApp()
+  if(authLoading){
+    return null;
+  }
+ 
+  
   const links = [
     {
       name: "Home",
-      href: "#",
+      path: "/",
     },
     {
       name: "About Us",
-      href: "#about",
+      path: "/about",
     },
     {
       name: "Courses",
-      href: "#courses",
+      path: "/courses",
     },
     {
       name: "Blog",
-      href: "#blog",
+      path: "/blog",
     },
   ];
 
@@ -80,8 +76,8 @@ const Navbar = ({ darkMode, setDarkMode }) => {
           {/* =================================================
               LOGO
           ================================================== */}
-          <a
-            href="#"
+          <Link
+            path="/"
             className="
               group
               flex
@@ -110,21 +106,19 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                 group-hover:-rotate-6
               "
             />
-          </a>
+          </Link>
 
           {/* =================================================
               DESKTOP NAVIGATION
           ================================================== */}
           <div className="hidden flex-1 items-center justify-center gap-7 md:flex">
             {links.map((link) => (
-              <a
+              <NavLink
                 key={link.name}
-                href={link.href}
+                path={link.path}
                 className="
                   group
-                  relative
-                  py-2
-                  text-[11px]
+                  relative                                    
                   font-semibold
                   text-gray-600
                   transition-colors
@@ -142,9 +136,9 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                 <span
                   className="
                     absolute
-                    bottom-0
+                    bottom-[0px]
                     left-1/2
-                    h-[1px]
+                    h-[2px] rounded-full
                     w-0
                     -translate-x-1/2
                     bg-black
@@ -155,7 +149,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                     dark:bg-white
                   "
                 />
-              </a>
+              </NavLink>
             ))}
           </div>
 
@@ -170,23 +164,8 @@ const Navbar = ({ darkMode, setDarkMode }) => {
               type="button"
               onClick={toggleDarkMode}
               aria-label="Toggle dark mode"
-              className="
-                flex
-                h-9
-                w-9
-                items-center
-                justify-center
-                rounded-full
-                text-gray-600
-                transition-all
-                duration-200
-                hover:bg-gray-100
-                hover:text-black
-
-                dark:text-gray-400
-                dark:hover:bg-gray-900
-                dark:hover:text-white
-              "
+              className=" flex h-9 w-9 items-center justify-center rounded-full text-gray-600 transition-all duration-200 hover:bg-gray-100 hover:text-black
+                dark:text-gray-400 dark:hover:bg-gray-900 dark:hover:text-white"
             >
               {darkMode ? (
                 <Sun size={15} />
@@ -198,17 +177,17 @@ const Navbar = ({ darkMode, setDarkMode }) => {
             {/* =================================================
                 ONLY COMMON BUTTON — LOGIN
             ================================================== */}
-            <Button
+         
+            {user ? (<>  <Link to='/profile'> <img src={user.avatar} alt="" className="w-10 h-10 rounded-full" /></Link> </>)    :  (   <Button
               text="Log In"
               path="/login"
               variant="black"
               className="
                 h-10
                 pl-4
-                pr-1
-                text-[11px]
+                pr-1                
               "
-            />
+            />)  }
           </div>
 
           {/* =================================================
@@ -335,8 +314,8 @@ const Navbar = ({ darkMode, setDarkMode }) => {
         <div className="flex items-center justify-between">
 
           {/* Drawer Logo */}
-          <a
-            href="#"
+          <Link
+            path="/"
             onClick={closeMenu}
             className="flex items-center gap-2.5"
           >
@@ -370,7 +349,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
             >
               Vocabfy
             </span>
-          </a>
+          </Link>
 
           {/* Close Button */}
           <button
@@ -422,9 +401,9 @@ const Navbar = ({ darkMode, setDarkMode }) => {
           {/* Links */}
           <div className="flex flex-col">
             {links.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                path={link.path}
                 onClick={closeMenu}
                 className="
                   group
@@ -477,7 +456,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                 >
                   <ArrowUpRight size={15} />
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -490,7 +469,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
           {/* ONLY COMMON BUTTON — LOGIN */}
           <Button
             text="Log In"
-            path="#login"
+            path="/login"
             variant="black"
             className="w-full"
           />
