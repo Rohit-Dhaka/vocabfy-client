@@ -45,27 +45,7 @@ const users = [
         lg:px-8
       "
     >
-      {/* =========================
-          BACKGROUND
-      ========================= */}
-      <div className="pointer-events-none absolute inset-0">
-        {/* Grid */}
-        <div
-          className="
-            absolute
-            inset-0
-            opacity-[0.035]
-            dark:opacity-[0.06]
-          "
-          style={{
-            backgroundImage: `
-              linear-gradient(currentColor 1px, transparent 1px),
-              linear-gradient(90deg, currentColor 1px, transparent 1px)
-            `,
-            backgroundSize: "70px 70px",
-          }}
-        />
-      </div>
+  
 
       {/* =========================
           DECORATIVE BOXES

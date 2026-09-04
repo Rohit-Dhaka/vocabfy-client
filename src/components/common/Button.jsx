@@ -1,11 +1,10 @@
-
 import { ArrowUpRight } from "lucide-react";
 
 const Button = ({
   text = "Button",
   path = "#",
   variant = "black",
-  icon = <ArrowUpRight size={15} />,
+  icon = null,
   iconPosition = "right",
   className = "",
 }) => {
@@ -63,13 +62,14 @@ const Button = ({
         font-semibold
         shadow-sm
         transition-all
-        duration-300        
+        duration-300
 
         ${variants[variant] || variants.black}
 
         ${className}
       `}
     >
+
       {/* Left Icon */}
       {icon && iconPosition === "left" && (
         <span className="transition-transform duration-300 group-hover:-translate-x-0.5">
@@ -103,6 +103,7 @@ const Button = ({
           {icon}
         </span>
       )}
+
     </a>
   );
 };

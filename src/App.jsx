@@ -14,12 +14,17 @@ import Home from "./pages/Home";
 import Profile from "./components/profile/Profile";
 
 import "./App.css";
+import Footer from "./components/layout/Footer";
+import About from "./components/sections/About";
+import Pricing from "./components/sections/Pricing";
+import FAQ from "./components/sections/FAQ";
 
 const MainLayout = ({ darkMode, setDarkMode }) => {
   return (
     <>
       <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
       <Outlet />
+      <Footer/>
     </>
   );
 };
@@ -41,7 +46,10 @@ const App = () => {
       <Routes>
         <Route element={<MainLayout darkMode={darkMode} setDarkMode={setDarkMode} />}>
           <Route path="/" element={<Home />} />
-          <Route path="/profile" element={<Profile />} />
+          <Route path="/about" element={<About />} />
+        <Route path="/pricing" element={<Pricing />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/profile" element={<Profile />} />          
         </Route>
 
         <Route path="/login" element={<Login />} />
