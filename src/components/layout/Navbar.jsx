@@ -1,12 +1,5 @@
-import { useState } from "react";
-import {
-  Menu,
-  X,
-  BookOpen,
-  Moon,
-  Sun,
-  ArrowUpRight,
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { BookOpen, Moon, Sun } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import Button from "../common/Button";
 import { useApp } from "../../context/AppProvider";
@@ -14,10 +7,6 @@ import { useApp } from "../../context/AppProvider";
 const Navbar = ({ darkMode, setDarkMode }) => {
   const [open, setOpen] = useState(false);
   const { user, authLoading } = useApp();
-
-  if (authLoading) {
-    return null;
-  }
 
   const links = [
     {
@@ -29,39 +18,113 @@ const Navbar = ({ darkMode, setDarkMode }) => {
       path: "/about",
     },
     {
-      name: "Courses",
-      path: "/courses",
+      name: "Pricing",
+      path: "/pricing",
     },
     {
-      name: "Blog",
-      path: "/blog",
+      name: "FAQ",
+      path: "/faq",
     },
   ];
 
-  const toggleDarkMode = () => {
-    setDarkMode((prev) => !prev);
-  };
+  /* =========================
+      BODY SCROLL LOCK
+  ========================= */
+  useEffect(() => {
+    document.body.classList.toggle("overflow-hidden", open);
+
+    return () => {
+      document.body.classList.remove("overflow-hidden");
+    };
+  }, [open]);
 
   const closeMenu = () => {
     setOpen(false);
   };
 
+  const toggleDarkMode = () => {
+    setDarkMode((prev) => !prev);
+  };
+
+  if (authLoading) {
+    return null;
+  }
+
   return (
     <>
-      <header className="absolute left-0 top-0 z-50 w-full px-4 pt-5 sm:px-6">
-        <nav className="mx-auto flex h-[52px] w-full max-w-[760px] items-center rounded-full border border-gray-200 bg-white/90 px-2 shadow-sm backdrop-blur-xl transition-colors duration-300 dark:border-gray-800 dark:bg-black/90">
+      {/* ==================================================
+          HEADER
+          NOT FIXED
+      ================================================== */}
+      <header className="relative w-full px-4 pt-5 sm:px-6">
+        <nav
+          className="
+            relative
+            mx-auto
+            flex
+            h-[52px]
+            w-full
+            max-w-[760px]
+            items-center
+            rounded-full
+            border
+            border-gray-200
+            bg-white/90
+            px-2
+            shadow-sm
+            backdrop-blur-xl
+            dark:border-gray-800
+            dark:bg-black/90
+          "
+        >
+          {/* =========================
+              LOGO
+          ========================= */}
           <Link
             to="/"
-            className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black text-white transition-all duration-300 hover:scale-105 dark:bg-white dark:text-black"
+            onClick={closeMenu}
+            className="
+              group
+              flex
+              h-10
+              w-10
+              shrink-0
+              items-center
+              justify-center
+              rounded-full
+              bg-black
+              text-white
+              transition-transform
+              duration-300
+              hover:scale-105
+              dark:bg-white
+              dark:text-black
+            "
           >
             <BookOpen
               size={17}
               strokeWidth={2.3}
-              className="transition-transform duration-300 group-hover:-rotate-6"
+              className="
+                transition-transform
+                duration-300
+                group-hover:-rotate-6
+              "
             />
           </Link>
 
-          <div className="hidden flex-1 items-center justify-center gap-7 md:flex">
+          {/* =========================
+              DESKTOP NAVIGATION
+          ========================= */}
+          <div
+            className="
+              hidden
+              flex-1
+              items-center
+              justify-center
+              gap-7
+              md:flex
+            "
+          >
             {links.map((link) => (
               <NavLink
                 key={link.name}
@@ -79,9 +142,23 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                     {link.name}
 
                     <span
-                      className={`absolute bottom-[-4px] left-1/2 h-[2px] -translate-x-1/2 rounded-full bg-black transition-all duration-300 dark:bg-white ${
-                        isActive ? "w-full" : "w-0 group-hover:w-full"
-                      }`}
+                      className={`
+                        absolute
+                        bottom-[-4px]
+                        left-1/2
+                        h-[2px]
+                        -translate-x-1/2
+                        rounded-full
+                        bg-black
+                        transition-all
+                        duration-300
+                        dark:bg-white
+                        ${
+                          isActive
+                            ? "w-full"
+                            : "w-0 group-hover:w-full"
+                        }
+                      `}
                     />
                   </>
                 )}
@@ -89,22 +166,54 @@ const Navbar = ({ darkMode, setDarkMode }) => {
             ))}
           </div>
 
+          {/* =========================
+              DESKTOP RIGHT
+          ========================= */}
           <div className="hidden items-center gap-1 md:flex">
             <button
               type="button"
               onClick={toggleDarkMode}
               aria-label="Toggle dark mode"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-gray-600 transition-all duration-200 hover:bg-gray-100 hover:text-black dark:text-gray-400 dark:hover:bg-gray-900 dark:hover:text-white"
+              className="
+                flex
+                h-9
+                w-9
+                items-center
+                justify-center
+                rounded-full
+                text-gray-600
+                transition
+                hover:bg-gray-100
+                hover:text-black
+                dark:text-gray-400
+                dark:hover:bg-gray-900
+                dark:hover:text-white
+              "
             >
-              {darkMode ? <Sun size={15} /> : <Moon size={15} />}
+              {darkMode ? (
+                <Sun size={15} />
+              ) : (
+                <Moon size={15} />
+              )}
             </button>
 
             {user ? (
-              <Link to="/profile" className="ml-1">
+              <Link
+                to="/profile"
+                className="ml-1"
+              >
                 <img
                   src={user.avatar}
                   alt="Profile"
-                  className="h-10 w-10 rounded-full object-cover border border-gray-200 dark:border-gray-700"
+                  className="
+                    h-10
+                    w-10
+                    rounded-full
+                    border
+                    border-gray-200
+                    object-cover
+                    dark:border-gray-700
+                  "
                 />
               </Link>
             ) : (
@@ -117,69 +226,240 @@ const Navbar = ({ darkMode, setDarkMode }) => {
             )}
           </div>
 
-          <div className="ml-auto flex items-center gap-1 md:hidden">
+          {/* =========================
+              MOBILE DARK MODE
+          ========================= */}
+          <div className="ml-auto md:hidden">
             <button
               type="button"
               onClick={toggleDarkMode}
               aria-label="Toggle dark mode"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-black transition-all duration-200 hover:bg-gray-100 dark:text-white dark:hover:bg-gray-900"
+              className="
+                flex
+                h-9
+                w-9
+                items-center
+                justify-center
+                rounded-full
+                text-black
+                transition
+                hover:bg-gray-100
+                dark:text-white
+                dark:hover:bg-gray-900
+              "
             >
-              {darkMode ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              aria-label="Open menu"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-white transition-all duration-200 hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200"
-            >
-              <Menu size={18} />
+              {darkMode ? (
+                <Sun size={16} />
+              ) : (
+                <Moon size={16} />
+              )}
             </button>
           </div>
         </nav>
+
+        {/* ==================================================
+            SINGLE MOBILE MENU BUTTON
+
+            CLOSED → HAMBURGER
+            OPEN   → X
+        ================================================== */}
+        <button
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          className={`
+             absolute
+             z-[130]
+            right-6
+            top-6
+            flex
+            h-10
+            w-10
+            items-center
+            justify-center
+            rounded-full
+            bg-black
+            text-white
+            transition-all
+            duration-300
+            hover:bg-gray-800
+            dark:bg-white
+            dark:text-black
+            dark:hover:bg-gray-200
+            md:hidden
+          `}
+        >
+          {/* TOP */}
+          <span
+            className={`
+              absolute
+              h-[2px]
+              w-[22px]
+              rounded-full
+              bg-white
+              transition-all
+              duration-300
+              dark:bg-black
+
+              ${
+                open
+                  ? "rotate-45"
+                  : "-translate-y-[6px]"
+              }
+            `}
+          />
+
+          {/* CENTER */}
+          <span
+            className={`
+              absolute
+              h-[2px]
+              w-[22px]
+              rounded-full
+              bg-white
+              transition-all
+              duration-300
+              dark:bg-black
+
+              ${
+                open
+                  ? "opacity-0"
+                  : "opacity-100"
+              }
+            `}
+          />
+
+          {/* BOTTOM */}
+          <span
+            className={`
+              absolute
+              h-[2px]
+              w-[22px]
+              rounded-full
+              bg-white
+              transition-all
+              duration-300
+              dark:bg-black
+
+              ${
+                open
+                  ? "-rotate-45"
+                  : "translate-y-[6px]"
+              }
+            `}
+          />
+        </button>
       </header>
 
+      {/* ==================================================
+          MOBILE BACKDROP
+      ================================================== */}
       <div
         onClick={closeMenu}
-        className={`fixed inset-0 z-[60] bg-black/30 backdrop-blur-sm transition-all duration-300 md:hidden ${
-          open
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
-        }`}
+        className={`
+          fixed
+          inset-0
+          z-[70]
+          bg-black/30
+          backdrop-blur-sm
+          transition-opacity
+          duration-300
+          md:hidden
+
+          ${
+            open
+              ? "pointer-events-auto opacity-100"
+              : "pointer-events-none opacity-0"
+          }
+        `}
       />
 
+      {/* ==================================================
+          MOBILE DRAWER
+      ================================================== */}
       <aside
-        className={`fixed right-0 top-0 z-[70] flex h-dvh w-[88%] max-w-[380px] flex-col bg-white px-6 py-6 shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-black md:hidden ${
-          open ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`
+          fixed
+          right-0
+          top-0
+          z-[100]
+          flex
+          h-dvh
+          w-full
+          max-w-[380px]
+          flex-col
+          bg-white
+          px-6
+          py-6
+          shadow-2xl
+          transition-transform
+          duration-500
+          ease-[cubic-bezier(0.22,1,0.36,1)]
+          dark:bg-black
+          md:hidden
+
+          ${
+            open
+              ? "translate-x-0"
+              : "translate-x-full"
+          }
+        `}
       >
-        <div className="flex items-center justify-between">
+        {/* =========================
+            MOBILE LOGO
+        ========================= */}
+        <div className="flex h-10 items-center">
           <Link
             to="/"
             onClick={closeMenu}
-            className="flex items-center gap-2.5"
+            className="flex items-center gap-3"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-white dark:bg-white dark:text-black">
+            <span
+              className="
+                flex
+                h-10
+                w-10
+                items-center
+                justify-center
+                rounded-full
+                bg-black
+                text-white
+                dark:bg-white
+                dark:text-black
+              "
+            >
               <BookOpen size={17} />
             </span>
 
-            <span className="text-lg font-bold tracking-tight text-black dark:text-white">
+            <span
+              className="
+                text-lg
+                font-semibold
+                text-black
+                dark:text-white
+              "
+            >
               Vocabfy
             </span>
           </Link>
-
-          <button
-            type="button"
-            onClick={closeMenu}
-            aria-label="Close menu"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-black transition-all duration-200 hover:bg-gray-200 dark:bg-gray-900 dark:text-white dark:hover:bg-gray-800"
-          >
-            <X size={18} />
-          </button>
         </div>
 
+        {/* =========================
+            NAVIGATION
+        ========================= */}
         <div className="mt-12">
-          <p className="mb-4 px-1 text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">
+          <p
+            className="
+              mb-4
+              px-1
+              text-[10px]
+              font-bold
+              uppercase
+              tracking-[0.18em]
+              text-gray-400
+            "
+          >
             Navigation
           </p>
 
@@ -190,52 +470,83 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                 to={link.path}
                 onClick={closeMenu}
                 className={({ isActive }) =>
-                  `group flex items-center justify-between border-b border-gray-200 py-5 text-xl font-semibold tracking-tight transition-colors duration-200 dark:border-gray-800 ${
-                    isActive
-                      ? "text-gray-500 dark:text-gray-400"
-                      : "text-black hover:text-gray-500 dark:text-white dark:hover:text-gray-400"
-                  }`
+                  `
+                    flex
+                    items-center
+                    justify-between
+                    border-b
+                    border-gray-200
+                    py-5
+                    text-xl
+                    font-semibold
+                    tracking-tight
+                    transition-colors
+                    duration-200
+                    dark:border-gray-800
+
+                    ${
+                      isActive
+                        ? "text-gray-500 dark:text-gray-400"
+                        : "text-black hover:text-gray-500 dark:text-white dark:hover:text-gray-400"
+                    }
+                  `
                 }
               >
-                {({ isActive }) => (
-                  <>
-                    <span>{link.name}</span>
-
-                    <span
-                      className={`flex h-8 w-8 items-center justify-center rounded-full transition-all duration-300 ${
-                        isActive
-                          ? "bg-black text-white dark:bg-white dark:text-black"
-                          : "bg-gray-100 text-black group-hover:rotate-45 group-hover:bg-black group-hover:text-white dark:bg-gray-900 dark:text-white dark:group-hover:bg-white dark:group-hover:text-black"
-                      }`}
-                    >
-                      <ArrowUpRight size={15} />
-                    </span>
-                  </>
-                )}
+                {link.name}
               </NavLink>
             ))}
           </div>
         </div>
 
+        {/* =========================
+            BOTTOM
+        ========================= */}
         <div className="mt-auto">
           {user ? (
             <Link
               to="/profile"
               onClick={closeMenu}
-              className="flex items-center gap-3 rounded-xl border border-gray-200 p-3 dark:border-gray-800"
+              className="
+                flex
+                items-center
+                gap-3
+                rounded-xl
+                border
+                border-gray-200
+                p-3
+                dark:border-gray-800
+              "
             >
               <img
                 src={user.avatar}
                 alt="Profile"
-                className="h-10 w-10 rounded-full object-cover"
+                className="
+                  h-10
+                  w-10
+                  rounded-full
+                  object-cover
+                "
               />
 
               <div className="min-w-0">
-                <p className="truncate font-semibold text-black dark:text-white">
+                <p
+                  className="
+                    truncate
+                    font-semibold
+                    text-black
+                    dark:text-white
+                  "
+                >
                   {user.name}
                 </p>
 
-                <p className="text-sm text-gray-500 dark:text-gray-400">
+                <p
+                  className="
+                    text-sm
+                    text-gray-500
+                    dark:text-gray-400
+                  "
+                >
                   View Profile
                 </p>
               </div>
@@ -248,10 +559,6 @@ const Navbar = ({ darkMode, setDarkMode }) => {
               className="w-full"
             />
           )}
-
-          <p className="mt-5 text-center text-[10px] text-gray-400">
-            Learn words. Speak better.
-          </p>
         </div>
       </aside>
     </>
